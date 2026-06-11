@@ -1,0 +1,23 @@
+{
+  "skill_name": "rnaseq-survival",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "我手上有个表达矩阵 expr（logCPM，行是基因 symbol，列是样本）和一张临床表 clin，里面有 OS.time（月）和 OS.event（0=删失,1=死亡），还有 Patient.ID、Sample.ID、Age、Stage、Sex。我想看 mega_signature_list 里那 ~150 个通路签名哪些跟 OS 显著相关。帮我写一段 R 代码。",
+      "expected_output": "可运行的 R 代码：ssGSEA 打分 → per-patient 去重 → 中位数分组 KM + log-rank 批量循环 → BH/FDR 校正按 q 排序 → 多变量 Cox 骨架 + forest。列名用 🚨 标出待核对。末尾有外部验证占位。",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Stacey 给的 SKY08 35 基因 panel，想逐个基因看跟生存的关系，画 KM 曲线。表达数据在 expr_mat，临床在 clin（OS.time/OS.event/Patient.ID）。",
+      "expected_output": "单基因批量 KM 代码：去重 → 中位数分组逐基因 log-rank → FDR 校正 → ggsurvplot 绘图。提示批量校正必要性，附多变量 Cox 与外部验证骨架。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我用 quanTIseq 算出来一个细胞比例矩阵 decon（行是细胞类型，列是样本），想看哪些免疫细胞的丰度跟 PFS 有关，最好也确认下是不是独立于分期的。",
+      "expected_output": "去卷积分数关联 PFS：识别 PFS.time/PFS.event（而非 OS）→ 去重 → 中位数分组 KM → FDR → 多变量 Cox 含 Stage 协变量 + forest。注意 CIBERSORT/quanTIseq 比例右偏与 0 值。外部验证占位。",
+      "files": []
+    }
+  ]
+}

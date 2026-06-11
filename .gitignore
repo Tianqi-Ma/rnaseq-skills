@@ -1,0 +1,12 @@
+# skill-creator 测试产出 workspace
+*-workspace/
+
+# R 杂项
+.Rhistory
+.RData
+.Rproj.user/
+
+# 系统/编辑器
+.DS_Store
+*.swp
+Thumbs.db
